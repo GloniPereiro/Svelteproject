@@ -1,13 +1,13 @@
 <script>
   let project = $state("");
-  let { click } = $props();
+  let { Click } = $props();
 
   const addProject = () => {
     if (!project.trim().length) {
       alert("pole nie może być puste");
       return;
     }
-    click(project.trim());
+    Click(project.trim());
     project = "";
   };
 </script>
