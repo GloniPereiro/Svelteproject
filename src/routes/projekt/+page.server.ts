@@ -7,3 +7,14 @@ export const load: PageServerLoad = async () => {
     projects: await db.select().from(projects),
   };
 };
+
+export const actions = {
+  create: async ({ request }) => {
+    const data = await request.formData();
+    const name = data.get("projectName");
+    if (typeof name === "string" && name.trim().length) {
+      await db.insert(projects).values({ name: name.trim() });
+    }
+  },
+  deleteProject: async () => {},
+};

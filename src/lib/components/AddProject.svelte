@@ -12,5 +12,7 @@
   };
 </script>
 
-<input bind:value={project} />
-<button onclick={addProject}> Dodaj </button>
+<form method="POST" action="?/create">
+  <input name="projectName" bind:value={project} />
+  <button type="submit"> Dodaj </button>
+</form>
