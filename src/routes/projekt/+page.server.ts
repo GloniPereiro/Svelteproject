@@ -24,4 +24,20 @@ export const actions = {
       await db.delete(projects).where(eq(projects.id, id));
     }
   },
+  rename: async ({ request }) => {
+    const data = await request.formData();
+    const id = data.get("projectId");
+    const name = data.get("projectName");
+    if (
+      typeof id === "string" &&
+      id.trim().length &&
+      typeof name === "string" &&
+      name.trim().length
+    ) {
+      await db
+        .update(projects)
+        .set({ name: name.trim() })
+        .where(eq(projects.id, id));
+    }
+  },
 };
