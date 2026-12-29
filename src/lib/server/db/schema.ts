@@ -6,3 +6,5 @@ export const projects = sqliteTable("projects", {
     .$defaultFn(() => crypto.randomUUID()),
   name: text("name").notNull(),
 });
+
+export *  from "./auth.schema";

@@ -15,6 +15,13 @@
       "when": 1798403886560,
       "tag": "0001_careless_next_avengers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798542358563,
+      "tag": "0002_wild_james_howlett",
+      "breakpoints": true
     }
   ]
 }
