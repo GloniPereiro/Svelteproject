@@ -13,6 +13,10 @@ export const load: PageServerLoad = (event) => {
   }
   return {};
 };
+const errorAlert: Record<string, string> = {
+  INVALID_EMAIL_OR_PASSWORD: "Email lub hasło nieprawidłowe",
+  PASSWORD_TOO_SHORT: "Za krótkie hasło",
+};
 
 export const actions: Actions = {
   signInEmail: async (event) => {
@@ -30,9 +34,11 @@ export const actions: Actions = {
       });
     } catch (error) {
       if (error instanceof APIError) {
-        return fail(400, { message: error.message || "Signin failed" });
+        return fail(400, {
+          message: errorAlert[error.body?.code ?? ""] || "Logowanie nieudane",
+        });
       }
-      return fail(500, { message: "Unexpected error" });
+      return fail(500, { message: "Nieoczekiwany błąd" });
     }
 
     return redirect(302, "/projekt");
@@ -42,6 +48,14 @@ export const actions: Actions = {
     const email = parseEntry(formData.get("email"));
     const password = parseEntry(formData.get("password"));
     const name = parseEntry(formData.get("name"));
+
+    if (
+      !name.trim().length ||
+      !email.trim().length ||
+      !password.trim().length
+    ) {
+      return fail(400, { message: "Uzupełnij wszystkie pola" });
+    }
 
     try {
       await auth.api.signUpEmail({
@@ -54,9 +68,12 @@ export const actions: Actions = {
       });
     } catch (error) {
       if (error instanceof APIError) {
-        return fail(400, { message: error.message || "Registration failed" });
+        return fail(400, {
+          message: errorAlert[error.body?.code ?? ""] || "Rejestracja nieudana",
+        });
       }
-      return fail(500, { message: "Unexpected error" });
+
+      return fail(500, { message: "Nieoczekiwany błąd" });
     }
 
     return redirect(302, "/projekt");

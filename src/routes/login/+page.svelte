@@ -6,10 +6,14 @@
 
 <h1>Login</h1>
 <form method="POST" action="?/signInEmail" {@attach enhance()}>
-  <label for="email">Email</label>
-  <input type="email" name="email" />
-  <label for="password">Hasło</label>
-  <input type="password" name="password" />
+  <label>
+    Email
+    <input type="email" name="email" required />
+  </label>
+  <label>
+    Hasło
+    <input type="password" name="password" required />
+  </label>
   <button>Zaloguj</button>
   <label>
     Nazwa konta (przy rejestracji)
