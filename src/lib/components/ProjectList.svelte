@@ -15,7 +15,7 @@ Lista:
       </form>
       <form method="POST" {@attach enhance()} action="?/rename">
         <input type="hidden" name="projectId" value={project.id} />
-        <input type="text" name="projectName" />
+        <input type="text" name="projectName" maxlength="50" />
         <button type="submit">Zmień nazwe</button>
       </form>
     </li>

@@ -16,6 +16,7 @@ export const load: PageServerLoad = (event) => {
 const errorAlert: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: "Email lub hasło nieprawidłowe",
   PASSWORD_TOO_SHORT: "Za krótkie hasło",
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "Email zajęty",
 };
 
 export const actions: Actions = {
