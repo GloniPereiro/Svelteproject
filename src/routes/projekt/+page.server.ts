@@ -3,6 +3,7 @@ import { db } from "#lib/server/db/index.ts";
 import type { PageServerLoad } from "./$types";
 import { eq } from "drizzle-orm";
 import { redirect } from "@sveltejs/kit";
+import { auth } from "#lib/server/auth.ts";
 
 export const load: PageServerLoad = async (event) => {
   if (!event.locals.user) {
@@ -52,5 +53,11 @@ export const actions = {
         .set({ name: name.trim() })
         .where(eq(projects.id, id));
     }
+  },
+  signOut: async (event) => {
+    await auth.api.signOut({
+      headers: event.request.headers,
+    });
+    return redirect(302, "/demo/better-auth/login");
   },
 };
