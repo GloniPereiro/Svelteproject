@@ -14,7 +14,7 @@
       <h1 class="text-3xl font-bold">Moje Projekty</h1>
 
       <form method="post" action="?/signOut" {@attach enhance()}>
-        <Button buttonText="Wyloguj" formAction="?/signOut" color="gray" />
+        <Button buttonText="Wyloguj" formAction="?/signOut" color="white" />
       </form>
     </header>
     {#if form?.message}

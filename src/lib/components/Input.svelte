@@ -1,8 +1,16 @@
 <script>
-  const { type, what, inputText, placeholder, required, maxLength } = $props();
+  const {
+    type,
+    what,
+    inputText,
+    placeholder = "",
+    required,
+    maxLength,
+    value = "",
+  } = $props();
 </script>
 
-<div class="mb-6">
+<div>
   <label for={what} class="block text-sm font-medium text-gray-700 mb-1">
     {inputText}
   </label>
@@ -14,5 +22,6 @@
     {placeholder}
     {required}
     maxlength={maxLength}
+    {value}
   />
 </div>
