@@ -7,7 +7,7 @@ import { auth } from "#lib/server/auth.ts";
 
 export const load: PageServerLoad = async (event) => {
   if (!event.locals.user) {
-    return redirect(302, "/demo/better-auth/login");
+    return redirect(302, "/login");
   }
   return {
     projects: await db.select().from(projects),
@@ -17,7 +17,7 @@ export const load: PageServerLoad = async (event) => {
 export const actions = {
   create: async ({ request, locals }) => {
     if (!locals.user) {
-      return redirect(303, "/demo/better-auth/login");
+      return redirect(303, "/login");
     }
     const data = await request.formData();
     const name = data.get("projectName");
@@ -27,7 +27,7 @@ export const actions = {
   },
   delete: async ({ request, locals }) => {
     if (!locals.user) {
-      return redirect(303, "/demo/better-auth/login");
+      return redirect(303, "/login");
     }
     const data = await request.formData();
     const id = data.get("projectId");
@@ -37,7 +37,7 @@ export const actions = {
   },
   rename: async ({ request, locals }) => {
     if (!locals.user) {
-      return redirect(303, "/demo/better-auth/login");
+      return redirect(303, "/login");
     }
     const data = await request.formData();
     const id = data.get("projectId");
@@ -58,6 +58,6 @@ export const actions = {
     await auth.api.signOut({
       headers: event.request.headers,
     });
-    return redirect(302, "/demo/better-auth/login");
+    return redirect(302, "/login");
   },
 };
